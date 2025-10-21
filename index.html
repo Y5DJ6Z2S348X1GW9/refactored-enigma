@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Convert Markdown files to beautiful PDF documents with customizable themes and settings">
+    <title>Markdown to PDF Converter - Beautiful & Professional</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- CSS Modules -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/preview.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/utilities.css">
+    <link rel="stylesheet" href="css/print.css">
+    
+    <!-- External Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header fade-in">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="assets/logo-small.png" alt="Logo" class="logo" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ccircle cx=%2732%27 cy=%2732%27 r=%2732%27 fill=%27%233b82f6%27/%3E%3Cpath d=%27M16 20 L16 44 L20 44 L20 28 L32 36 L44 28 L44 44 L48 44 L48 20 L44 20 L32 28 L20 20 Z%27 fill=%27white%27/%3E%3Cpath d=%27M28 38 L32 42 L36 38 Z%27 fill=%27white%27/%3E%3C/svg%3E'">
+                <div class="logo-text">
+                    <h1>Markdown to PDF</h1>
+                    <p>Beautiful conversions, every time</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="main-content">
+            <!-- Left Panel - Upload & Settings -->
+            <aside class="left-panel slide-in-left">
+                <!-- File Upload Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">📄 Upload File</h2>
+                        <p class="card-description">Select or drag & drop your Markdown file</p>
+                    </div>
+                    
+                    <!-- Upload Area -->
+                    <div id="file-upload-area" class="file-upload-area">
+                        <div class="file-upload-icon" style="font-size: 3rem; line-height: 1;">📤</div>
+                        <p class="file-upload-text">Click to browse or drag & drop</p>
+                        <p class="file-upload-hint">Supports .md and .markdown files</p>
+                        <input type="file" id="file-input" class="file-input" accept=".md,.markdown">
+                    </div>
+
+                    <!-- Selected File Info -->
+                    <div id="file-selected-info" class="file-selected" style="display: none;">
+                        <svg class="file-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <div class="file-info">
+                            <div id="file-name" class="file-name">document.md</div>
+                            <div id="file-size" class="file-size">0 KB</div>
+                        </div>
+                        <button id="remove-file-btn" class="file-remove" title="Remove file">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Convert Button -->
+                    <button id="convert-btn" class="btn btn-primary btn-full" disabled>
+                        <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                        Generate Preview
+                    </button>
+
+                    <!-- Progress Bar -->
+                    <div id="progress-bar" class="progress-bar" style="display: none; margin-top: 1rem;">
+                        <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Settings Card -->
+                <div class="card" style="margin-top: 1.5rem;">
+                    <div class="card-header">
+                        <h2 class="card-title">⚙️ PDF Settings</h2>
+                        <p class="card-description">Customize your PDF output</p>
+                    </div>
+
+                    <div class="settings-grid">
+                        <!-- Theme -->
+                        <div class="settings-section">
+                            <h3 class="settings-title">🎨 Theme</h3>
+                            <div class="form-group">
+                                <label for="theme-select" class="form-label">Document Theme</label>
+                                <select id="theme-select" class="form-select">
+                                    <option value="classic">Classic</option>
+                                    <option value="modern" selected>Modern</option>
+                                    <option value="minimal">Minimal</option>
+                                    <option value="elegant">Elegant</option>
+                                    <option value="dark">Dark</option>
+                                    <option value="sepia">Sepia</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Typography -->
+                        <div class="settings-section">
+                            <h3 class="settings-title">📝 Typography</h3>
+                            
+                            <div class="settings-row">
+                                <label class="settings-label">Font Size</label>
+                                <div class="settings-control" style="display: flex; align-items: center; gap: 0.5rem; flex: 1;">
+                                    <input type="range" id="font-size" class="range-slider" min="8" max="18" value="11" step="1" style="flex: 1;">
+                                    <span id="font-size-value" class="range-value">11</span>
+                                </div>
+                            </div>
+
+                            <div class="settings-row">
+                                <label class="settings-label">Line Height</label>
+                                <div class="settings-control" style="display: flex; align-items: center; gap: 0.5rem; flex: 1;">
+                                    <input type="range" id="line-height" class="range-slider" min="1.0" max="2.5" value="1.7" step="0.1" style="flex: 1;">
+                                    <span id="line-height-value" class="range-value">1.7</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Page Layout -->
+                        <div class="settings-section">
+                            <h3 class="settings-title">📐 Page Layout</h3>
+                            
+                            <div class="form-group">
+                                <label for="margin-select" class="form-label">Margins</label>
+                                <select id="margin-select" class="form-select">
+                                    <option value="small">Small</option>
+                                    <option value="medium" selected>Medium</option>
+                                    <option value="large">Large</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="orientation-select" class="form-label">Orientation</label>
+                                <select id="orientation-select" class="form-select">
+                                    <option value="portrait" selected>Portrait</option>
+                                    <option value="landscape">Landscape</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Options -->
+                        <div class="settings-section">
+                            <h3 class="settings-title">✨ Options</h3>
+                            
+                            <div class="checkbox-group" style="margin-bottom: 0.75rem;">
+                                <input type="checkbox" id="page-numbers-toggle" class="checkbox-input" checked>
+                                <label for="page-numbers-toggle" class="settings-label" style="margin: 0;">Add Page Numbers</label>
+                            </div>
+
+                            <div class="checkbox-group">
+                                <input type="checkbox" id="toc-toggle" class="checkbox-input">
+                                <label for="toc-toggle" class="settings-label" style="margin: 0;">Generate Table of Contents</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics Card -->
+                <div class="card" style="margin-top: 1.5rem;">
+                    <div class="card-header">
+                        <h2 class="card-title">📊 Statistics</h2>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                        <div style="text-align: center; padding: 1rem; background: var(--neutral-50); border-radius: var(--radius-md);">
+                            <div style="font-size: var(--text-2xl); font-weight: var(--font-bold); color: var(--primary-600);">
+                                <span id="word-count">0</span>
+                            </div>
+                            <div style="font-size: var(--text-sm); color: var(--neutral-500); margin-top: 0.25rem;">Words</div>
+                        </div>
+                        <div style="text-align: center; padding: 1rem; background: var(--neutral-50); border-radius: var(--radius-md);">
+                            <div style="font-size: var(--text-2xl); font-weight: var(--font-bold); color: var(--primary-600);">
+                                <span id="char-count">0</span>
+                            </div>
+                            <div style="font-size: var(--text-sm); color: var(--neutral-500); margin-top: 0.25rem;">Characters</div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Panel - Preview -->
+            <main class="preview-panel slide-in-right">
+                <div class="card preview-container">
+                    <div class="preview-toolbar">
+                        <div style="display: flex; align-items: center; gap: 0.5rem;">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                            <span style="font-weight: var(--font-semibold);">Preview</span>
+                        </div>
+                        <div class="preview-actions">
+                            <button id="download-btn" class="btn btn-success" disabled>
+                                <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                                Download PDF
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="preview-content">
+                        <!-- Empty State -->
+                        <div id="preview-empty" class="preview-empty">
+                            <div class="preview-empty-icon" style="font-size: 5rem; line-height: 1;">📄</div>
+                            <p class="preview-empty-text">No preview yet</p>
+                            <p class="preview-empty-hint">Upload a Markdown file to see the preview</p>
+                        </div>
+
+                        <!-- Preview Content -->
+                        <div id="preview-content" class="preview-inner" style="display: none;"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Loading Spinner (hidden by default) -->
+    <div id="loading-spinner" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 9999;">
+        <div class="spinner spinner-lg"></div>
+    </div>
+
+    <!-- JavaScript Modules -->
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
